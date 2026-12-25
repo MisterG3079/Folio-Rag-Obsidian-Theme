@@ -24,6 +24,19 @@ settings:
         value: folio-stock-cotton
       - label: Sunlit Vellum (#F5EDE0)
         value: folio-stock-vellum
+  - id: folio-dark-stock
+    title: Dark Mode Paper Stock
+    description: Switch between Warm Espresso, Cast Iron and Lampblack in Dark Mode.
+    type: class-select
+    allowEmpty: false
+    default: folio-dark-espresso
+    options:
+      - label: Warm Espresso (#1E1B17)
+        value: folio-dark-espresso
+      - label: Cast Iron (black page, charcoal panels)
+        value: folio-dark-iron
+      - label: Lampblack (true black)
+        value: folio-dark-lampblack
   - id: folio-accent-preset
     title: Ink Accent Swatch
     description: Choose a literary ink accent for links, headings, and active controls.
@@ -51,6 +64,22 @@ settings:
     description: Adds an ultra-fine tactile paper fiber overlay across the workspace.
     type: class-toggle
     default: true
+  - id: folio-candlelight-heading
+    title: Candlelight
+    description: A soft amber glow from the top of the window. Replaces the paper stock chosen above.
+    type: heading
+    level: 2
+    collapsed: false
+  - id: folio-candlelight-light
+    title: Candlelight in Light Mode
+    description: Glowing cream paper with warm brown ink.
+    type: class-toggle
+    default: false
+  - id: folio-candlelight-dark
+    title: Candlelight in Dark Mode
+    description: True black with candle-colored ink.
+    type: class-toggle
+    default: false
   - id: folio-typography-heading
     title: Editorial Typography
     type: heading
@@ -157,7 +186,7 @@ body.folio-font-system {
 }
 
 /* --------------------------------------------------------------------------
-   Light Mode — Warm Cotton (Default) & Sunlit Vellum
+   Light Mode — Warm Cotton (Default), Sunlit Vellum & Candlelight
    -------------------------------------------------------------------------- */
 .theme-light {
   --background-primary: #FAF6EE;
@@ -211,6 +240,28 @@ body.folio-font-system {
   --table-header-background: #E6DAC5;
 }
 
+/* Candlelight (Light) */
+.theme-light.folio-candlelight-light {
+  --background-primary: #FFF9ED;
+  --background-primary-alt: #FBEFD9;
+  --background-secondary: #FBEFD9;
+  --background-secondary-alt: #F4E3C5;
+  --background-modifier-border: #EAD6B3;
+  --background-modifier-border-hover: #D6BB8D;
+  --background-modifier-form-field: #FFFCF5;
+  --text-normal: #33230F;
+  --text-muted: #6E5638;
+  --text-faint: #94795A;
+  --text-on-accent: #FFF9ED;
+  --interactive-normal: #F8E9CE;
+  --interactive-hover: #F1DDBA;
+  --code-background: #F9EBD1;
+  --code-normal: #453218;
+  --blockquote-background-color: rgba(246, 226, 189, 0.45);
+  --table-header-background: #F7E7CA;
+  --table-row-alt-background: rgba(251, 239, 217, 0.55);
+}
+
 /* Light Mode Ink Accent Swatches */
 .theme-light.folio-accent-terracotta {
   --interactive-accent: #B85A3A;
@@ -253,7 +304,7 @@ body.folio-font-system {
 }
 
 /* --------------------------------------------------------------------------
-   Dark Mode — Warm Espresso Study
+   Dark Mode — Warm Espresso (Default), Cast Iron, Lampblack & Candlelight
    -------------------------------------------------------------------------- */
 .theme-dark {
   --background-primary: #1E1B17;
@@ -294,6 +345,72 @@ body.folio-font-system {
   --table-row-alt-background: rgba(37, 33, 28, 0.45);
   --tag-background: rgba(217, 123, 89, 0.16);
   --tag-color: #E68F6F;
+}
+
+/* Cast Iron: true black page, warm charcoal panels */
+.theme-dark.folio-dark-iron {
+  --background-primary: #000000;
+  --background-primary-alt: #100D0A;
+  --background-secondary: #120F0B;
+  --background-secondary-alt: #1A1611;
+  --background-modifier-border: #2A241C;
+  --background-modifier-border-hover: #443A2E;
+  --background-modifier-form-field: #14110D;
+  --text-normal: #EBE2D3;
+  --text-muted: #A89D8E;
+  --text-faint: #7A6F61;
+  --text-on-accent: #0B0907;
+  --interactive-normal: #1C1813;
+  --interactive-hover: #28221B;
+  --code-background: #15120E;
+  --code-normal: #DFD5C5;
+  --blockquote-background-color: #120F0B;
+  --table-header-background: #1A1611;
+  --table-row-alt-background: #0D0B08;
+}
+
+/* Lampblack: true black everywhere, cotton-colored ink */
+.theme-dark.folio-dark-lampblack {
+  --background-primary: #000000;
+  --background-primary-alt: #000000;
+  --background-secondary: #000000;
+  --background-secondary-alt: #0D0B08;
+  --background-modifier-border: #2C251C;
+  --background-modifier-border-hover: #463B2E;
+  --background-modifier-form-field: #0B0907;
+  --text-normal: #FAF6EE;
+  --text-muted: #B5A999;
+  --text-faint: #7F7465;
+  --text-on-accent: #0B0907;
+  --interactive-normal: #14110D;
+  --interactive-hover: #1F1A14;
+  --code-background: #0D0B08;
+  --code-normal: #EADFCD;
+  --blockquote-background-color: transparent;
+  --table-header-background: #0D0B08;
+  --table-row-alt-background: transparent;
+}
+
+/* Candlelight (Dark) */
+.theme-dark.folio-candlelight-dark {
+  --background-primary: #000000;
+  --background-primary-alt: #0A0704;
+  --background-secondary: #070502;
+  --background-secondary-alt: #140E08;
+  --background-modifier-border: #35281A;
+  --background-modifier-border-hover: #533F29;
+  --background-modifier-form-field: #0F0B06;
+  --text-normal: #F2DFC0;
+  --text-muted: #B8A080;
+  --text-faint: #80694C;
+  --text-on-accent: #0B0704;
+  --interactive-normal: #1B130B;
+  --interactive-hover: #281D11;
+  --code-background: #120C06;
+  --code-normal: #E8D2AE;
+  --blockquote-background-color: #0F0A05;
+  --table-header-background: #171008;
+  --table-row-alt-background: #0A0704;
 }
 
 /* Dark Mode Ink Accent Swatches */
@@ -471,6 +588,28 @@ body.folio-font-system {
   background-color: var(--background-modifier-active-hover);
   color: var(--text-accent);
   font-weight: 600;
+}
+
+/* Candlelight Glow */
+.theme-light.folio-candlelight-light::before,
+.theme-dark.folio-candlelight-dark::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(ellipse 75% 60% at 50% 0%, rgba(232, 150, 62, 0.13), rgba(232, 150, 62, 0.045) 50%, transparent);
+}
+
+.theme-light.folio-candlelight-light::before {
+  background: radial-gradient(ellipse 85% 75% at 50% 0%, rgba(255, 176, 66, 0.27), rgba(255, 186, 92, 0.11) 50%, transparent);
+}
+
+@media print {
+  body.folio-candlelight-light::before,
+  body.folio-candlelight-dark::before {
+    display: none;
+  }
 }
 
 /* Subtle Tactile Paper Grain Overlay (Offline Inline Data URI) */
