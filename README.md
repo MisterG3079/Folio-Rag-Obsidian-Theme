@@ -13,6 +13,11 @@ A warm, tactile, paper-inspired theme for [Obsidian](https://obsidian.md), desig
 - **Editorial Typography**: Optical serif headings and body text paired with clean geometric UI sans-serifs.
 - **Style Settings Support**: Customize paper stocks, ink accent swatches (**Terracotta**, **Sage Olive**, **Warm Ochre**, **Slate Ink**, or custom hex), font pairings, reading width, line height, and the subtle paper grain texture directly inside Obsidian via the **Style Settings** community plugin.
 
+![Candlelight, day and night](images/candlelight.jpg)
+![Lampblack and Cast Iron](images/true-black.jpg)
+![The glow follows your ink accent](images/inks.jpg)
+![Folio and Rag on a phone](images/phone.jpg)
+
 ## Recommended Fonts
 
 To comply with Obsidian's offline-first policy, **Folio & Rag** does not fetch external fonts over the network. For the intended editorial look, download and install any of the supported font families locally on your device:
