@@ -61,7 +61,7 @@ settings:
     default-dark: '#D97B59'
   - id: folio-paper-grain
     title: Subtle Paper Grain Texture
-    description: Adds an ultra-fine tactile paper fiber overlay across the workspace.
+    description: Adds an ultra-fine tactile paper fiber overlay across the workspace. Not shown on the black looks, so black stays black.
     type: class-toggle
     default: true
   - id: folio-candlelight-heading
@@ -102,6 +102,7 @@ settings:
         value: folio-font-system
   - id: folio-font-size
     title: Reading Font Size
+    description: Replaces the font size in Obsidian's Appearance settings. Reset it to use Obsidian's size.
     type: variable-number-slider
     default: 17
     min: 15
@@ -134,9 +135,10 @@ body {
   --font-interface-theme: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-monospace-theme: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
 
-  --font-text-size: 17px;
-  --line-height-normal: 1.68;
-  --file-line-width: 700px;
+  /* Obsidian sets --font-text-size on the body itself, so the slider feeds the size built from it */
+  --font-preferred-size: var(--folio-font-size, var(--font-text-size));
+  --line-height-normal: var(--folio-line-height, 1.68);
+  --file-line-width: var(--folio-line-width, 700px);
 
   --h1-font: var(--font-text-theme);
   --h2-font: var(--font-text-theme);
@@ -162,6 +164,24 @@ body {
   --radius-l: 12px;
   --checkbox-radius: 4px;
   --blockquote-border-thickness: 3px;
+}
+
+body.is-mobile {
+  --font-preferred-size: calc(var(--folio-font-size, var(--font-text-size)) * var(--preferred-text-scale, 1));
+}
+
+/* Custom Accent Override (Style Settings). These stay unset, and the swatch below is used,
+   until a custom accent is chosen. */
+.theme-light {
+  --folio-custom-accent-hover: color-mix(in srgb, var(--folio-custom-accent) 84%, black);
+  --folio-custom-selection: color-mix(in srgb, var(--folio-custom-accent) 18%, transparent);
+  --folio-custom-tag: color-mix(in srgb, var(--folio-custom-accent) 12%, transparent);
+}
+
+.theme-dark {
+  --folio-custom-accent-hover: color-mix(in srgb, var(--folio-custom-accent) 84%, white);
+  --folio-custom-selection: color-mix(in srgb, var(--folio-custom-accent) 24%, transparent);
+  --folio-custom-tag: color-mix(in srgb, var(--folio-custom-accent) 16%, transparent);
 }
 
 /* Font Pairing Overrides (Style Settings) */
@@ -198,7 +218,7 @@ body.folio-font-system {
   --background-modifier-active-hover: rgba(44, 37, 29, 0.09);
   --background-modifier-border: #E2D9C8;
   --background-modifier-border-hover: #CFC3AE;
-  --background-modifier-border-focus: #B85A3A;
+  --background-modifier-border-focus: var(--folio-custom-accent, #B85A3A);
   --background-modifier-form-field: #FDFBF7;
   --background-modifier-box-shadow: rgba(44, 37, 29, 0.08);
 
@@ -212,12 +232,12 @@ body.folio-font-system {
 
   --interactive-normal: #EFE8DA;
   --interactive-hover: #E5DCCB;
-  --interactive-accent: #B85A3A;
-  --interactive-accent-hover: #9E492C;
+  --interactive-accent: var(--folio-custom-accent, #B85A3A);
+  --interactive-accent-hover: var(--folio-custom-accent-hover, #9E492C);
 
-  --text-accent: #B85A3A;
-  --text-accent-hover: #9E492C;
-  --text-selection: rgba(184, 90, 58, 0.18);
+  --text-accent: var(--folio-custom-accent, #B85A3A);
+  --text-accent-hover: var(--folio-custom-accent-hover, #9E492C);
+  --text-selection: var(--folio-custom-selection, rgba(184, 90, 58, 0.18));
   --text-highlight-bg: rgba(212, 161, 74, 0.28);
 
   --code-background: #F1E9DA;
@@ -225,8 +245,8 @@ body.folio-font-system {
   --blockquote-background-color: rgba(234, 226, 211, 0.45);
   --table-header-background: #EFE7D8;
   --table-row-alt-background: rgba(243, 237, 225, 0.55);
-  --tag-background: rgba(184, 90, 58, 0.11);
-  --tag-color: #9E492C;
+  --tag-background: var(--folio-custom-tag, rgba(184, 90, 58, 0.11));
+  --tag-color: var(--folio-custom-accent-hover, #9E492C);
 }
 
 .theme-light.folio-stock-vellum {
@@ -264,43 +284,43 @@ body.folio-font-system {
 
 /* Light Mode Ink Accent Swatches */
 .theme-light.folio-accent-terracotta {
-  --interactive-accent: #B85A3A;
-  --interactive-accent-hover: #9E492C;
-  --text-accent: #B85A3A;
-  --text-accent-hover: #9E492C;
-  --text-selection: rgba(184, 90, 58, 0.18);
-  --tag-background: rgba(184, 90, 58, 0.11);
-  --tag-color: #9E492C;
+  --interactive-accent: var(--folio-custom-accent, #B85A3A);
+  --interactive-accent-hover: var(--folio-custom-accent-hover, #9E492C);
+  --text-accent: var(--folio-custom-accent, #B85A3A);
+  --text-accent-hover: var(--folio-custom-accent-hover, #9E492C);
+  --text-selection: var(--folio-custom-selection, rgba(184, 90, 58, 0.18));
+  --tag-background: var(--folio-custom-tag, rgba(184, 90, 58, 0.11));
+  --tag-color: var(--folio-custom-accent-hover, #9E492C);
 }
 
 .theme-light.folio-accent-sage {
-  --interactive-accent: #4F6D58;
-  --interactive-accent-hover: #3E5746;
-  --text-accent: #4F6D58;
-  --text-accent-hover: #3E5746;
-  --text-selection: rgba(79, 109, 88, 0.18);
-  --tag-background: rgba(79, 109, 88, 0.12);
-  --tag-color: #3E5746;
+  --interactive-accent: var(--folio-custom-accent, #4F6D58);
+  --interactive-accent-hover: var(--folio-custom-accent-hover, #3E5746);
+  --text-accent: var(--folio-custom-accent, #4F6D58);
+  --text-accent-hover: var(--folio-custom-accent-hover, #3E5746);
+  --text-selection: var(--folio-custom-selection, rgba(79, 109, 88, 0.18));
+  --tag-background: var(--folio-custom-tag, rgba(79, 109, 88, 0.12));
+  --tag-color: var(--folio-custom-accent-hover, #3E5746);
 }
 
 .theme-light.folio-accent-ochre {
-  --interactive-accent: #A67526;
-  --interactive-accent-hover: #8A5F1B;
-  --text-accent: #A67526;
-  --text-accent-hover: #8A5F1B;
-  --text-selection: rgba(166, 117, 38, 0.2);
-  --tag-background: rgba(166, 117, 38, 0.13);
-  --tag-color: #8A5F1B;
+  --interactive-accent: var(--folio-custom-accent, #A67526);
+  --interactive-accent-hover: var(--folio-custom-accent-hover, #8A5F1B);
+  --text-accent: var(--folio-custom-accent, #A67526);
+  --text-accent-hover: var(--folio-custom-accent-hover, #8A5F1B);
+  --text-selection: var(--folio-custom-selection, rgba(166, 117, 38, 0.2));
+  --tag-background: var(--folio-custom-tag, rgba(166, 117, 38, 0.13));
+  --tag-color: var(--folio-custom-accent-hover, #8A5F1B);
 }
 
 .theme-light.folio-accent-slate {
-  --interactive-accent: #3D5A73;
-  --interactive-accent-hover: #2E465B;
-  --text-accent: #3D5A73;
-  --text-accent-hover: #2E465B;
-  --text-selection: rgba(61, 90, 115, 0.18);
-  --tag-background: rgba(61, 90, 115, 0.11);
-  --tag-color: #2E465B;
+  --interactive-accent: var(--folio-custom-accent, #3D5A73);
+  --interactive-accent-hover: var(--folio-custom-accent-hover, #2E465B);
+  --text-accent: var(--folio-custom-accent, #3D5A73);
+  --text-accent-hover: var(--folio-custom-accent-hover, #2E465B);
+  --text-selection: var(--folio-custom-selection, rgba(61, 90, 115, 0.18));
+  --tag-background: var(--folio-custom-tag, rgba(61, 90, 115, 0.11));
+  --tag-color: var(--folio-custom-accent-hover, #2E465B);
 }
 
 /* --------------------------------------------------------------------------
@@ -316,7 +336,7 @@ body.folio-font-system {
   --background-modifier-active-hover: rgba(235, 226, 211, 0.1);
   --background-modifier-border: #302A23;
   --background-modifier-border-hover: #453D33;
-  --background-modifier-border-focus: #D97B59;
+  --background-modifier-border-focus: var(--folio-custom-accent, #D97B59);
   --background-modifier-form-field: #24201B;
   --background-modifier-box-shadow: rgba(0, 0, 0, 0.35);
 
@@ -330,12 +350,12 @@ body.folio-font-system {
 
   --interactive-normal: #29241E;
   --interactive-hover: #342E26;
-  --interactive-accent: #D97B59;
-  --interactive-accent-hover: #E68F6F;
+  --interactive-accent: var(--folio-custom-accent, #D97B59);
+  --interactive-accent-hover: var(--folio-custom-accent-hover, #E68F6F);
 
-  --text-accent: #D97B59;
-  --text-accent-hover: #E68F6F;
-  --text-selection: rgba(217, 123, 89, 0.24);
+  --text-accent: var(--folio-custom-accent, #D97B59);
+  --text-accent-hover: var(--folio-custom-accent-hover, #E68F6F);
+  --text-selection: var(--folio-custom-selection, rgba(217, 123, 89, 0.24));
   --text-highlight-bg: rgba(212, 161, 74, 0.24);
 
   --code-background: #26221D;
@@ -343,8 +363,8 @@ body.folio-font-system {
   --blockquote-background-color: rgba(37, 33, 28, 0.65);
   --table-header-background: #26211B;
   --table-row-alt-background: rgba(37, 33, 28, 0.45);
-  --tag-background: rgba(217, 123, 89, 0.16);
-  --tag-color: #E68F6F;
+  --tag-background: var(--folio-custom-tag, rgba(217, 123, 89, 0.16));
+  --tag-color: var(--folio-custom-accent-hover, #E68F6F);
 }
 
 /* Cast Iron: true black page, warm charcoal panels */
@@ -415,43 +435,43 @@ body.folio-font-system {
 
 /* Dark Mode Ink Accent Swatches */
 .theme-dark.folio-accent-terracotta {
-  --interactive-accent: #D97B59;
-  --interactive-accent-hover: #E68F6F;
-  --text-accent: #D97B59;
-  --text-accent-hover: #E68F6F;
-  --text-selection: rgba(217, 123, 89, 0.24);
-  --tag-background: rgba(217, 123, 89, 0.16);
-  --tag-color: #E68F6F;
+  --interactive-accent: var(--folio-custom-accent, #D97B59);
+  --interactive-accent-hover: var(--folio-custom-accent-hover, #E68F6F);
+  --text-accent: var(--folio-custom-accent, #D97B59);
+  --text-accent-hover: var(--folio-custom-accent-hover, #E68F6F);
+  --text-selection: var(--folio-custom-selection, rgba(217, 123, 89, 0.24));
+  --tag-background: var(--folio-custom-tag, rgba(217, 123, 89, 0.16));
+  --tag-color: var(--folio-custom-accent-hover, #E68F6F);
 }
 
 .theme-dark.folio-accent-sage {
-  --interactive-accent: #7CA387;
-  --interactive-accent-hover: #92B89D;
-  --text-accent: #7CA387;
-  --text-accent-hover: #92B89D;
-  --text-selection: rgba(124, 163, 135, 0.24);
-  --tag-background: rgba(124, 163, 135, 0.16);
-  --tag-color: #92B89D;
+  --interactive-accent: var(--folio-custom-accent, #7CA387);
+  --interactive-accent-hover: var(--folio-custom-accent-hover, #92B89D);
+  --text-accent: var(--folio-custom-accent, #7CA387);
+  --text-accent-hover: var(--folio-custom-accent-hover, #92B89D);
+  --text-selection: var(--folio-custom-selection, rgba(124, 163, 135, 0.24));
+  --tag-background: var(--folio-custom-tag, rgba(124, 163, 135, 0.16));
+  --tag-color: var(--folio-custom-accent-hover, #92B89D);
 }
 
 .theme-dark.folio-accent-ochre {
-  --interactive-accent: #D4A14A;
-  --interactive-accent-hover: #E3B462;
-  --text-accent: #D4A14A;
-  --text-accent-hover: #E3B462;
-  --text-selection: rgba(212, 161, 74, 0.24);
-  --tag-background: rgba(212, 161, 74, 0.16);
-  --tag-color: #E3B462;
+  --interactive-accent: var(--folio-custom-accent, #D4A14A);
+  --interactive-accent-hover: var(--folio-custom-accent-hover, #E3B462);
+  --text-accent: var(--folio-custom-accent, #D4A14A);
+  --text-accent-hover: var(--folio-custom-accent-hover, #E3B462);
+  --text-selection: var(--folio-custom-selection, rgba(212, 161, 74, 0.24));
+  --tag-background: var(--folio-custom-tag, rgba(212, 161, 74, 0.16));
+  --tag-color: var(--folio-custom-accent-hover, #E3B462);
 }
 
 .theme-dark.folio-accent-slate {
-  --interactive-accent: #7399BA;
-  --interactive-accent-hover: #8BB0CF;
-  --text-accent: #7399BA;
-  --text-accent-hover: #8BB0CF;
-  --text-selection: rgba(115, 153, 186, 0.24);
-  --tag-background: rgba(115, 153, 186, 0.16);
-  --tag-color: #8BB0CF;
+  --interactive-accent: var(--folio-custom-accent, #7399BA);
+  --interactive-accent-hover: var(--folio-custom-accent-hover, #8BB0CF);
+  --text-accent: var(--folio-custom-accent, #7399BA);
+  --text-accent-hover: var(--folio-custom-accent-hover, #8BB0CF);
+  --text-selection: var(--folio-custom-selection, rgba(115, 153, 186, 0.24));
+  --tag-background: var(--folio-custom-tag, rgba(115, 153, 186, 0.16));
+  --tag-color: var(--folio-custom-accent-hover, #8BB0CF);
 }
 
 /* --------------------------------------------------------------------------
@@ -607,13 +627,14 @@ body.folio-font-system {
 
 @media print {
   body.folio-candlelight-light::before,
-  body.folio-candlelight-dark::before {
+  body.folio-candlelight-dark::before,
+  body.folio-paper-grain::after {
     display: none;
   }
 }
 
 /* Subtle Tactile Paper Grain Overlay (Offline Inline Data URI) */
-body.folio-grain-enabled::after {
+body.folio-paper-grain::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -623,6 +644,12 @@ body.folio-grain-enabled::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
-.theme-dark.folio-grain-enabled::after {
+.theme-dark.folio-paper-grain::after {
   opacity: 0.022;
+}
+
+.theme-dark.folio-dark-iron::after,
+.theme-dark.folio-dark-lampblack::after,
+.theme-dark.folio-candlelight-dark::after {
+  display: none;
 }
