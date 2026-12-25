@@ -9,7 +9,7 @@ A warm, tactile, paper-inspired theme for [Obsidian](https://obsidian.md), desig
 - **Tactile Paper Palettes**:
   - **Light Mode**: Warm Cotton (`#FAF6EE`) default with an optional Sunlit Vellum (`#F5EDE0`) stock.
   - **Dark Mode**: Warm Espresso (`#1E1B17`) low-glare study palette by default, with two true black stocks: **Cast Iron** (black page, warm charcoal panels) and **Lampblack** (black everywhere, cotton-colored ink).
-  - **Candlelight**: An optional soft amber glow from the top of the window, with its own palette for Light Mode and Dark Mode.
+  - **Candlelight**: An optional glow with liquid glass panels, for Light Mode, Dark Mode or both. Choose the glow's color (your ink accent or candle amber), style (Candle, Window or Halo) and intensity, and how clear the glass is.
 - **Editorial Typography**: Optical serif headings and body text paired with clean geometric UI sans-serifs.
 - **Style Settings Support**: Customize paper stocks, ink accent swatches (**Terracotta**, **Sage Olive**, **Warm Ochre**, **Slate Ink**, or custom hex), font pairings, reading width, line height, and the subtle paper grain texture directly inside Obsidian via the **Style Settings** community plugin.
 

@@ -66,18 +66,69 @@ settings:
     default: true
   - id: folio-candlelight-heading
     title: Candlelight
-    description: A soft amber glow from the top of the window. Replaces the paper stock chosen above.
+    description: A soft glow of light with liquid glass panels.
     type: heading
     level: 2
     collapsed: false
   - id: folio-candlelight-light
     title: Candlelight in Light Mode
-    description: Glowing cream paper with warm brown ink.
+    description: Glowing cream paper.
     type: class-toggle
     default: false
   - id: folio-candlelight-dark
     title: Candlelight in Dark Mode
-    description: True black with candle-colored ink.
+    description: A glow over true black.
+    type: class-toggle
+    default: false
+  - id: folio-glow-color
+    title: Glow Color
+    description: Match Ink Accent follows the swatch or custom accent chosen above.
+    type: class-select
+    allowEmpty: false
+    default: folio-glow-accent
+    options:
+      - label: Match Ink Accent
+        value: folio-glow-accent
+      - label: Candle Amber
+        value: folio-glow-amber
+  - id: folio-glow-style
+    title: Glow Style
+    description: Where the light comes from.
+    type: class-select
+    allowEmpty: false
+    default: folio-glow-candle
+    options:
+      - label: Candle (from the top)
+        value: folio-glow-candle
+      - label: Window (from two corners)
+        value: folio-glow-window
+      - label: Halo (around the edges)
+        value: folio-glow-halo
+  - id: folio-glow-intensity
+    title: Glow Intensity
+    description: In percent. 0 turns the glow off.
+    type: variable-number-slider
+    default: 100
+    min: 0
+    max: 150
+    step: 5
+  - id: folio-glass
+    title: Liquid Glass Panels
+    description: Clear, bright-edged menus, windows and cards.
+    type: class-toggle
+    default: true
+  - id: folio-glass-blur
+    title: Glass Blur
+    description: Low is clear glass, high is frosted.
+    type: variable-number-slider
+    default: 18
+    min: 0
+    max: 40
+    step: 1
+    format: px
+  - id: folio-candlelight-keep-paper
+    title: Keep My Paper Stock
+    description: Shows the glow over the paper stock chosen above instead of Candlelight's own paper.
     type: class-toggle
     default: false
   - id: folio-typography-heading
@@ -218,7 +269,7 @@ body.folio-font-system {
   --background-modifier-active-hover: rgba(44, 37, 29, 0.09);
   --background-modifier-border: #E2D9C8;
   --background-modifier-border-hover: #CFC3AE;
-  --background-modifier-border-focus: var(--folio-custom-accent, #B85A3A);
+  --background-modifier-border-focus: var(--interactive-accent);
   --background-modifier-form-field: #FDFBF7;
   --background-modifier-box-shadow: rgba(44, 37, 29, 0.08);
 
@@ -260,26 +311,22 @@ body.folio-font-system {
   --table-header-background: #E6DAC5;
 }
 
-/* Candlelight (Light) */
-.theme-light.folio-candlelight-light {
-  --background-primary: #FFF9ED;
-  --background-primary-alt: #FBEFD9;
-  --background-secondary: #FBEFD9;
-  --background-secondary-alt: #F4E3C5;
-  --background-modifier-border: #EAD6B3;
-  --background-modifier-border-hover: #D6BB8D;
-  --background-modifier-form-field: #FFFCF5;
-  --text-normal: #33230F;
-  --text-muted: #6E5638;
-  --text-faint: #94795A;
-  --text-on-accent: #FFF9ED;
-  --interactive-normal: #F8E9CE;
-  --interactive-hover: #F1DDBA;
-  --code-background: #F9EBD1;
-  --code-normal: #453218;
-  --blockquote-background-color: rgba(246, 226, 189, 0.45);
-  --table-header-background: #F7E7CA;
-  --table-row-alt-background: rgba(251, 239, 217, 0.55);
+/* Candlelight (Light): surfaces take a little of the glow color */
+.theme-light.folio-candlelight-light:not(.folio-candlelight-keep-paper) {
+  --background-primary: #FFFCF7;
+  --background-primary-alt: color-mix(in srgb, var(--folio-glow) 13%, #FDFBF8);
+  --background-secondary: color-mix(in srgb, var(--folio-glow) 13%, #FDFBF8);
+  --background-secondary-alt: color-mix(in srgb, var(--folio-glow) 24%, #F9F5EE);
+  --background-modifier-border: color-mix(in srgb, var(--folio-glow) 30%, #E9E2D7);
+  --background-modifier-border-hover: color-mix(in srgb, var(--folio-glow) 45%, #CDBEA6);
+  --background-modifier-form-field: #FFFDF9;
+  --text-on-accent: #FFFCF7;
+  --interactive-normal: color-mix(in srgb, var(--folio-glow) 16%, #F9F5EE);
+  --interactive-hover: color-mix(in srgb, var(--folio-glow) 28%, #F3ECE1);
+  --code-background: color-mix(in srgb, var(--folio-glow) 14%, #F9F5EE);
+  --blockquote-background-color: color-mix(in srgb, var(--folio-glow) 11%, transparent);
+  --table-header-background: color-mix(in srgb, var(--folio-glow) 20%, #F9F5EE);
+  --table-row-alt-background: color-mix(in srgb, var(--folio-glow) 6%, transparent);
 }
 
 /* Light Mode Ink Accent Swatches */
@@ -336,7 +383,7 @@ body.folio-font-system {
   --background-modifier-active-hover: rgba(235, 226, 211, 0.1);
   --background-modifier-border: #302A23;
   --background-modifier-border-hover: #453D33;
-  --background-modifier-border-focus: var(--folio-custom-accent, #D97B59);
+  --background-modifier-border-focus: var(--interactive-accent);
   --background-modifier-form-field: #24201B;
   --background-modifier-box-shadow: rgba(0, 0, 0, 0.35);
 
@@ -411,26 +458,26 @@ body.folio-font-system {
   --table-row-alt-background: transparent;
 }
 
-/* Candlelight (Dark) */
-.theme-dark.folio-candlelight-dark {
+/* Candlelight (Dark): true black, with ink and lines warmed by the glow color */
+.theme-dark.folio-candlelight-dark:not(.folio-candlelight-keep-paper) {
   --background-primary: #000000;
-  --background-primary-alt: #0A0704;
-  --background-secondary: #070502;
-  --background-secondary-alt: #140E08;
-  --background-modifier-border: #35281A;
-  --background-modifier-border-hover: #533F29;
-  --background-modifier-form-field: #0F0B06;
-  --text-normal: #F2DFC0;
-  --text-muted: #B8A080;
-  --text-faint: #80694C;
-  --text-on-accent: #0B0704;
-  --interactive-normal: #1B130B;
-  --interactive-hover: #281D11;
-  --code-background: #120C06;
-  --code-normal: #E8D2AE;
-  --blockquote-background-color: #0F0A05;
-  --table-header-background: #171008;
-  --table-row-alt-background: #0A0704;
+  --background-primary-alt: color-mix(in srgb, var(--folio-glow) 5%, #050403);
+  --background-secondary: color-mix(in srgb, var(--folio-glow) 4%, #040302);
+  --background-secondary-alt: color-mix(in srgb, var(--folio-glow) 8%, #0D0A07);
+  --background-modifier-border: color-mix(in srgb, var(--folio-glow) 16%, #1C1712);
+  --background-modifier-border-hover: color-mix(in srgb, var(--folio-glow) 30%, #2C251C);
+  --background-modifier-form-field: color-mix(in srgb, var(--folio-glow) 5%, #0A0806);
+  --text-normal: color-mix(in srgb, var(--folio-glow) 14%, #F5ECDE);
+  --text-muted: color-mix(in srgb, var(--folio-glow) 22%, #B0A494);
+  --text-faint: color-mix(in srgb, var(--folio-glow) 20%, #7F7465);
+  --text-on-accent: #0B0907;
+  --interactive-normal: color-mix(in srgb, var(--folio-glow) 9%, #120E0A);
+  --interactive-hover: color-mix(in srgb, var(--folio-glow) 16%, #1A150F);
+  --code-background: color-mix(in srgb, var(--folio-glow) 6%, #0B0907);
+  --code-normal: color-mix(in srgb, var(--folio-glow) 14%, #E6DAC8);
+  --blockquote-background-color: color-mix(in srgb, var(--folio-glow) 7%, transparent);
+  --table-header-background: color-mix(in srgb, var(--folio-glow) 10%, #0D0A07);
+  --table-row-alt-background: color-mix(in srgb, var(--folio-glow) 4%, transparent);
 }
 
 /* Dark Mode Ink Accent Swatches */
@@ -610,7 +657,53 @@ body.folio-font-system {
   font-weight: 600;
 }
 
-/* Candlelight Glow */
+/* --------------------------------------------------------------------------
+   Candlelight Glow & Liquid Glass
+   -------------------------------------------------------------------------- */
+
+/* The glow color. In Light Mode the inks are too dark to glow, so each has a brighter twin. */
+.theme-light {
+  --folio-custom-glow: color-mix(in srgb, var(--folio-custom-accent) 58%, white);
+  --folio-glow: var(--folio-custom-glow, #FF9C6E);
+}
+
+.theme-light.folio-accent-sage {
+  --folio-glow: var(--folio-custom-glow, #8CCB9D);
+}
+
+.theme-light.folio-accent-ochre {
+  --folio-glow: var(--folio-custom-glow, #FFC24F);
+}
+
+.theme-light.folio-accent-slate {
+  --folio-glow: var(--folio-custom-glow, #86B9E6);
+}
+
+.theme-dark {
+  --folio-glow: var(--interactive-accent);
+}
+
+body.folio-glow-amber:is(.theme-light, .theme-dark) {
+  --folio-glow: #FFB042;
+}
+
+/* The light itself. It lies over the whole window and lets clicks through. */
+body {
+  --folio-glow-strong: color-mix(in srgb, var(--folio-glow) 54%, transparent);
+  --folio-glow-soft: color-mix(in srgb, var(--folio-glow) 21%, transparent);
+  --folio-glow-light: radial-gradient(ellipse 85% 75% at 50% 0%, var(--folio-glow-strong), var(--folio-glow-soft) 50%, transparent);
+}
+
+body.folio-glow-window {
+  --folio-glow-light:
+    radial-gradient(ellipse 70% 80% at 0% 0%, var(--folio-glow-strong), var(--folio-glow-soft) 45%, transparent),
+    radial-gradient(ellipse 60% 70% at 100% 100%, var(--folio-glow-strong), var(--folio-glow-soft) 40%, transparent);
+}
+
+body.folio-glow-halo {
+  --folio-glow-light: radial-gradient(ellipse 72% 72% at 50% 50%, transparent 52%, var(--folio-glow-soft) 80%, var(--folio-glow-strong));
+}
+
 .theme-light.folio-candlelight-light::before,
 .theme-dark.folio-candlelight-dark::before {
   content: "";
@@ -618,11 +711,56 @@ body.folio-font-system {
   inset: 0;
   pointer-events: none;
   z-index: 9998;
-  background: radial-gradient(ellipse 75% 60% at 50% 0%, rgba(232, 150, 62, 0.13), rgba(232, 150, 62, 0.045) 50%, transparent);
+  background: var(--folio-glow-light);
+  opacity: calc(var(--folio-glow-intensity, 100) * 0.005);
 }
 
-.theme-light.folio-candlelight-light::before {
-  background: radial-gradient(ellipse 85% 75% at 50% 0%, rgba(255, 176, 66, 0.27), rgba(255, 186, 92, 0.11) 50%, transparent);
+.theme-dark.folio-candlelight-dark::before {
+  opacity: calc(var(--folio-glow-intensity, 100) * 0.0028);
+}
+
+/* Liquid glass: a sheen, a bright rim and, on floating panels, blur */
+.theme-light.folio-candlelight-light.folio-glass {
+  --folio-glass-fill: color-mix(in srgb, var(--background-primary) 58%, transparent);
+  --folio-glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.12) 38%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, 0.4));
+  --folio-glass-edge: color-mix(in srgb, var(--folio-glow) 38%, rgba(255, 255, 255, 0.7));
+  --folio-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+  --folio-glass-shadow: 0 10px 34px color-mix(in srgb, var(--folio-glow) 22%, rgba(44, 37, 29, 0.16));
+}
+
+.theme-dark.folio-candlelight-dark.folio-glass {
+  --folio-glass-fill: color-mix(in srgb, var(--background-secondary-alt) 62%, transparent);
+  --folio-glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.015) 38%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, 0.045));
+  --folio-glass-edge: color-mix(in srgb, var(--folio-glow) 34%, rgba(255, 255, 255, 0.08));
+  --folio-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  --folio-glass-shadow: 0 12px 38px rgba(0, 0, 0, 0.6);
+}
+
+:is(.theme-light.folio-candlelight-light, .theme-dark.folio-candlelight-dark).folio-glass
+  :is(.menu, .prompt, .suggestion-container, .popover.hover-popover, .status-bar, .modal:not(.mod-settings)) {
+  background: var(--folio-glass-sheen), var(--folio-glass-fill);
+  -webkit-backdrop-filter: blur(var(--folio-glass-blur, 18px)) saturate(1.5);
+  backdrop-filter: blur(var(--folio-glass-blur, 18px)) saturate(1.5);
+  border-color: var(--folio-glass-edge);
+  box-shadow: var(--folio-glass-rim), var(--folio-glass-shadow);
+}
+
+:is(.theme-light.folio-candlelight-light, .theme-dark.folio-candlelight-dark).folio-glass
+  :is(.callout, .metadata-container, .markdown-preview-view pre) {
+  background-image: var(--folio-glass-sheen);
+  border-color: var(--folio-glass-edge);
+  box-shadow: var(--folio-glass-rim);
+}
+
+/* Phones draw a second box inside the properties */
+.folio-glass:is(.folio-candlelight-light, .folio-candlelight-dark).is-phone .metadata-container :is(.metadata-content, .metadata-properties) {
+  background: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body.folio-glass {
+    --folio-glass-fill: var(--background-primary) !important;
+  }
 }
 
 @media print {
